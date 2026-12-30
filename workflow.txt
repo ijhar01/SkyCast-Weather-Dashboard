@@ -1,0 +1,14 @@
+weather_app/
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── crud.py
+│   └── weather_service.py
+│
+├── .env
+├── requirements.txt
+└── weather.db

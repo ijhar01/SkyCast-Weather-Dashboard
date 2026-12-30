@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast | Weather Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fc;
+            color: #18243c;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 22px;
+        }
+        /* HEADER */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+        
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+            color: #315bdc;
+        }
+        
+        .logo span {
+            color: #172746;
+        }
+        
+        .header-right {
+            color: #71809c;
+            font-size: 13px;
+        }
+        /* WELCOME */
+        
+        .welcome {
+            margin-bottom: 25px;
+        }
+        
+        .welcome h1 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        
+        .welcome p {
+            color: #8190a9;
+            font-size: 14px;
+        }
+        /* SEARCH */
+        
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        
+        .search-input {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-input input {
+            width: 100%;
+            padding: 17px 20px;
+            border: 1px solid #e0e7f2;
+            border-radius: 13px;
+            background: white;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+        
+        .search-input input:focus {
+            border-color: #5478ec;
+            box-shadow: 0 0 0 4px rgba(84, 120, 236, 0.1);
+        }
+        
+        .search-box button {
+            border: none;
+            background: linear-gradient(135deg, #4774ed, #704de0);
+            color: white;
+            padding: 0 30px;
+            border-radius: 13px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(71, 116, 237, 0.3);
+        }
+        /* MESSAGE */
+        
+        #message {
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #5270c5;
+        }
+        /* MAIN WEATHER CARD */
+        
+        .weather-card {
+            display: none;
+            background: linear-gradient(120deg, #315de0, #7552df);
+            color: white;
+            border-radius: 24px;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(59, 87, 190, 0.2);
+        }
+        
+        .weather-card::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            right: -80px;
+            top: -140px;
+        }
+        
+        .weather-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
+            gap: 15px;
+        }
+        
+        .location-label {
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+        
+        .city-name {
+            font-size: 29px;
+            font-weight: 700;
+        }
+        
+        .date {
+            font-size: 13px;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+        
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .weather-icon {
+            width: 125px;
+            height: 125px;
+        }
+        
+        .temperature {
+            font-size: 70px;
+            font-weight: 800;
+            letter-spacing: -4px;
+        }
+        
+        .description {
+            font-size: 17px;
+            opacity: 0.9;
+            text-transform: capitalize;
+        }
+        
+        .feels-summary {
+            margin-top: 10px;
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        /* WEATHER DETAILS */
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 32px 0 18px;
+        }
+        
+        .details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+        }
+        
+        .detail-box {
+            background: white;
+            padding: 23px;
+            border-radius: 17px;
+            border: 1px solid #eaf0f8;
+            transition: 0.3s;
+        }
+        
+        .detail-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(25, 50, 100, 0.07);
+        }
+        
+        .detail-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf2ff;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+        
+        .detail-box h3 {
+            font-size: 12px;
+            color: #8996ad;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        
+        .detail-box p {
+            font-size: 23px;
+            font-weight: 700;
+            color: #243657;
+        }
+        /* HISTORY */
+        
+        .history {
+            margin-top: 35px;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            border: 1px solid #eaf0f8;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .history-header h2 {
+            font-size: 19px;
+        }
+        
+        .history-header span {
+            color: #8190a9;
+            font-size: 12px;
+        }
+        
+        .history-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr;
+            align-items: center;
+            gap: 10px;
+            padding: 17px 12px;
+            border-bottom: 1px solid #edf1f7;
+            font-size: 13px;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-city {
+            font-weight: 700;
+        }
+        
+        .history-temp {
+            color: #496ce0;
+            font-weight: 700;
+        }
+        
+        .history-date {
+            color: #8996ad;
+            text-align: right;
+        }
+        
+        .empty {
+            text-align: center;
+            color: #91a0b8;
+            padding: 25px;
+            font-size: 14px;
+        }
+        /* LOADING */
+        
+        .loader {
+            display: inline-block;
+            width: 17px;
+            height: 17px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            vertical-align: middle;
+            margin-right: 7px;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* FOOTER */
+        
+        footer {
+            text-align: center;
+            padding: 30px 0 10px;
+            font-size: 12px;
+            color: #91a0b8;
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width:850px) {
+            .details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width:550px) {
+            .container {
+                padding: 20px 14px;
+            }
+            .welcome h1 {
+                font-size: 23px;
+            }
+            .header {
+                align-items: flex-start;
+            }
+            .header-right {
+                text-align: right;
+            }
+            .search-box {
+                flex-direction: column;
+            }
+            .search-box button {
+                padding: 16px;
+            }
+            .weather-card {
+                padding: 24px 18px;
+            }
+            .weather-main {
+                gap: 5px;
+            }
+            .temperature {
+                font-size: 49px;
+            }
+            .weather-icon {
+                width: 90px;
+                height: 90px;
+            }
+            .city-name {
+                font-size: 23px;
+            }
+            .details {
+                gap: 10px;
+            }
+            .detail-box {
+                padding: 16px;
+            }
+            .detail-box p {
+                font-size: 19px;
+            }
+            .history {
+                padding: 17px;
+            }
+            .history-item {
+                grid-template-columns: 1fr 1fr;
+            }
+            .history-date {
+                grid-column: 1 / -1;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header class="header">
+            <div class="logo">☁ Sky<span>Cast</span></div>
+            <div class="header-right">WEATHER MONITORING SYSTEM<br>Powered by OpenWeatherMap</div>
+        </header>
+
+        <section class="welcome">
+            <h1>Weather Dashboard</h1>
+            <p>Discover real-time weather conditions around the world.</p>
+        </section>
+
+        <div class="search-box">
+
+            <div class="search-input">
+                <input type="text" id="city" placeholder="🔍  Search city name...">
+            </div>
+
+            <button id="searchBtn" onclick="searchWeather()">
+            Search Weather →
+        </button>
+
+        </div>
+
+        <p id="message"></p>
+
+        <section class="weather-card" id="weatherCard">
+
+            <div class="weather-top">
+                <div>
+                    <div class="location-label">CURRENT LOCATION</div>
+                    <h2 class="city-name" id="cityName">Pune</h2>
+                    <p class="date" id="currentDate"></p>
+                </div>
+                <div style="font-size:32px">📍</div>
+            </div>
+
+            <div class="weather-main">
+
+                <img id="weatherIcon" class="weather-icon" alt="Weather icon">
+
+                <div>
+                    <div class="temperature" id="temperature">--°</div>
+                    <div class="description" id="description">Weather</div>
+                    <div class="feels-summary">
+                        Feels like <span id="feelsLike">--</span> °C
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Today's Weather Details</h2>
+
+        <section class="details">
+
+            <div class="detail-box">
+                <div class="detail-icon">💧</div>
+                <h3>HUMIDITY</h3>
+                <p id="humidity">-- %</p>
+            </div>
+
+            <div class="detail-box">
+                <div class="detail-icon">💨</div>
+                <h3>WIND SPEED</h3>
+                <p id="windSpeed">-- m/s</p>
+            </div>
+
+            <div class="detail-box">
+                <div class="detail-icon">🌡️</div>
+                <h3>PRESSURE</h3>
+                <p id="pressure">-- hPa</p>
+            </div>
+
+            <div class="detail-box">
+                <div class="detail-icon">🌤️</div>
+                <h3>TEMPERATURE</h3>
+                <p id="tempValue">-- °C</p>
+            </div>
+
+        </section>
+
+        <section class="history">
+
+            <div class="history-header">
+                <h2>🕒 Recent Search History</h2>
+                <span>Last 10 searches</span>
+            </div>
+
+            <div id="historyList">
+                <div class="empty">Loading search history...</div>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 SkyCast Weather Dashboard | Built with Python & FastAPI
+        </footer>
+
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+
+        function showMessage(message, loading = false) {
+            $("message").innerHTML = "";
+
+            if (loading) {
+                const spinner = document.createElement("span");
+                spinner.className = "loader";
+                $("message").appendChild(spinner);
+            }
+
+            $("message").appendChild(
+                document.createTextNode(message)
+            );
+        }
+
+        async function searchWeather() {
+
+            const city = $("city").value.trim();
+            const button = $("searchBtn");
+
+            if (!city) {
+                showMessage("Please enter a city name.");
+                return;
+            }
+
+            showMessage("Fetching weather information...", true);
+
+            button.disabled = true;
+            button.textContent = "Loading...";
+
+            try {
+
+                const response = await fetch(
+                    `/weather/${encodeURIComponent(city)}`
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        data.detail || "Unable to fetch weather information."
+                    );
+                }
+
+                $("cityName").textContent = data.city;
+
+                $("temperature").textContent =
+                    Math.round(data.temperature) + "°";
+
+                $("description").textContent = data.description;
+
+                $("feelsLike").textContent = data.feels_like;
+
+                $("humidity").textContent = data.humidity + " %";
+
+                $("windSpeed").textContent =
+                    data.wind_speed + " m/s";
+
+                $("pressure").textContent =
+                    data.pressure + " hPa";
+
+                $("tempValue").textContent =
+                    data.temperature + " °C";
+
+                $("weatherIcon").src =
+                    `https://openweathermap.org/img/wn/${data.icon}@2x.png`;
+
+                $("currentDate").textContent =
+                    new Date().toLocaleDateString("en-IN", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    });
+
+                $("weatherCard").style.display = "block";
+
+                showMessage("✓ Weather information loaded successfully!");
+
+                await loadHistory();
+
+            } catch (error) {
+
+                showMessage("⚠ " + error.message);
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Search Weather →";
+
+            }
+        }
+
+        async function loadHistory() {
+
+            try {
+
+                const response = await fetch("/history");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load history");
+                }
+
+                const history = await response.json();
+
+                const historyList = $("historyList");
+
+                historyList.replaceChildren();
+
+                if (!history.length) {
+
+                    const empty = document.createElement("div");
+                    empty.className = "empty";
+                    empty.textContent = "No search history available yet.";
+
+                    historyList.appendChild(empty);
+                    return;
+                }
+
+                history.slice(0, 10).forEach(item => {
+
+                    const row = document.createElement("div");
+                    row.className = "history-item";
+
+                    const city = document.createElement("span");
+                    city.className = "history-city";
+                    city.textContent = "📍 " + item.city;
+
+                    const temperature = document.createElement("span");
+                    temperature.className = "history-temp";
+                    temperature.textContent = item.temperature + " °C";
+
+                    const date = document.createElement("span");
+                    date.className = "history-date";
+                    date.textContent = new Date(
+                        item.created_at
+                    ).toLocaleString("en-IN");
+
+                    row.append(city, temperature, date);
+
+                    historyList.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                $("historyList").textContent = error.message;
+
+            }
+        }
+
+        $("city").addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                searchWeather();
+            }
+
+        });
+
+        $("currentDate").textContent =
+            new Date().toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        loadHistory();
+    </script>
+
+</body>
+
+</html>
